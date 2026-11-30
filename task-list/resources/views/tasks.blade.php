@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('content')
     <div class="container mt-4">
-        <br><h1 class="text-center">Task List App</h1></br>
+        <br>
+        <h1 class="text-center">Task List App</h1></br>
         <div class="offset-md-2 col-md-8">
             <div class="card">
                 @if (isset($task))
@@ -17,8 +18,16 @@
                             <div class="mb-3">
                                 <label for="task-name" class="form-label">Task</label>
                                 <input type="text" name="name" id="task-name" class="form-control"
-                                    value="{{ $task->name }}">
+                                    @error('name')
+                                        is-invalid
+                                    @enderror
+                                    value="{{ $task->name }}" required>
                             </div>
+
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
                             <!-- Update Task Button -->
                             <div>
                                 <button type="submit" class="btn btn-primary">
@@ -38,8 +47,16 @@
                             <!-- Task Name -->
                             <div class="mb-3">
                                 <label for="task-name" class="form-label">Task</label>
-                                <input type="text" name="name" id="task-name" class="form-control" value="">
+                                <input type="text" name="name" id="task-name" class="form-control"
+                                    @error('name')
+                                        is-invalid
+                                    @enderror
+                                    value="">
                             </div>
+
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
 
                             <!-- Add Task Button -->
                             <div>
@@ -66,7 +83,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($tasks as $task)
+                            @foreach ($tasks->reverse() as $task)
                                 <tr>
                                     <td>{{ $task->name }}</td>
                                     <td>

@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('content')
     <div class="container mt-4">
-        <br><h1 class="text-center">User List App</h1></br>
+        <br>
+        <h1 class="text-center">User List App</h1><br>
         <div class="offset-md-2 col-md-8">
             <div class="card">
                 @if (isset($user))
@@ -17,8 +18,41 @@
                             <div class="mb-3">
                                 <label for="user-name" class="form-label">User</label>
                                 <input type="text" name="name" id="user-name" class="form-control"
-                                    value="{{ $user->name }}">
+                                    @error('name')
+                                        is-invalid
+                                    @enderror
+                                    value="{{ $user->name }}" required>
                             </div>
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
+                            <!-- User Email -->
+                            <div class="mb-3">
+                                <label for="user-email" class="form-label">Email</label>
+                                <input type="email" name="email" id="user-email" class="form-control"
+                                    @error('email')
+                                        is-invalid
+                                    @enderror
+                                    value="{{ $user->email }}">
+                            </div>
+                            @error('email')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
+                            <!-- User Password -->
+                            <div class="mb-3">
+                                <label for="user-password" class="form-label">Password</label>
+                                <input type="password" name="password" id="user-password" class="form-control"
+                                    @error('password')
+                                        is-invalid
+                                    @enderror
+                                    value="">
+                            </div>
+                            @error('password')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
                             <!-- Update User Button -->
                             <div>
                                 <button type="submit" class="btn btn-primary">
@@ -38,8 +72,41 @@
                             <!-- User Name -->
                             <div class="mb-3">
                                 <label for="user-name" class="form-label">User</label>
-                                <input type="text" name="name" id="user-name" class="form-control" value="">
+                                <input type="text" name="name" id="user-name" class="form-control"
+                                    @error('name')
+                                        is-invalid
+                                    @enderror
+                                    value="">
                             </div>
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
+                            <!-- User Email -->
+                            <div class="mb-3">
+                                <label for="user-email" class="form-label">Email</label>
+                                <input type="email" name="email" id="user-email" class="form-control"
+                                    @error('email')
+                                        is-invalid
+                                    @enderror
+                                    value="">
+                            </div>
+                            @error('email')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+
+                            <!-- User Password -->
+                            <div class="mb-3">
+                                <label for="user-password" class="form-label">Password</label>
+                                <input type="password" name="password" id="user-password" class="form-control"
+                                    @error('password')
+                                        is-invalid
+                                    @enderror
+                                    value="">
+                            </div>
+                            @error('password')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
 
                             <!-- Add User Button -->
                             <div>
@@ -62,13 +129,15 @@
                         <thead>
                             <tr>
                                 <th>User</th>
+                                <th>Email</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($users as $user)
+                            @foreach ($users->reverse() as $user)
                                 <tr>
                                     <td>{{ $user->name }}</td>
+                                    <td>{{ $user->email }}</td>
                                     <td>
                                         <form action="/users/delete/{{ $user->id }}" method="POST" class="d-inline">
                                             @csrf
