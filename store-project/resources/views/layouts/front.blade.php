@@ -30,7 +30,12 @@
         }
 
         #myCarousel .carousel-item {
-            height: 20rem;
+            height: 17rem;
+        }
+
+        #myCarousel .carousel-caption {
+            bottom: 50%;
+            transform: translateY(50%);
         }
 
         .marketing .col-lg-4 {
@@ -83,7 +88,7 @@
                         </select>
                         <button class="btn btn-outline-success" type="submit">Go</button>
                     </form>
-                    <a href="{{ route('login') }}" class="btn btn-outline-primary ms-2">Login</a>
+                    <a href="{{ url('/admin') }}" class="btn btn-outline-primary ms-2">Login</a>
                 </div>
             </div>
         </nav>

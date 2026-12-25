@@ -1,0 +1,3 @@
+.fi-ta:has(.fi-pagination-records-per-page-select option:checked[value="5"]) .fi-ta-content-ctn {
+    min-height: 350px;
+}

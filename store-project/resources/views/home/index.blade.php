@@ -9,7 +9,7 @@
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <svg class="bd-placeholder-img" width="100%" height="100%" style="height: 20rem;"
+                <svg class="bd-placeholder-img" width="100%" height="100%" style="height: 17rem;"
                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"
                     focusable="false">
                     <rect width="100%" height="100%" fill="#777" />
@@ -63,7 +63,7 @@
     </div>
 
     <!-- Marketing messaging and featurettes
-               ================================================== -->
+    ================================================== -->
     <!-- Wrap the rest of the page in another container to center all the content. -->
 
     <div class="container marketing">
@@ -72,12 +72,23 @@
         <div class="row">
             @foreach ($products as $product)
                 <div class="col-lg-4">
-
-                    <img src="{{ asset('images/' . $product->name . '.png') }}"
-                        class="{{ in_array($product->name, ['Jeans', 'T-Shirt']) ? 'rounded-circle' : 'rounded' }}"
-                        width="140" height="140"
-                        style="object-fit: {{ in_array($product->name, ['Leather Wallet', 'iPhone 18 Pro Max', 'Programming Book']) ? 'contain' : 'cover' }}; border-radius: {{ in_array($product->name, ['Jeans', 'T-Shirt']) ? '50%' : '5px' }};"
-                        alt="{{ $product->name }}">
+                    @if ($product->image)
+                        <div style="width: 140px; height: 140px; overflow: hidden; border-radius: 8px;">
+                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
+                                style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                        </div>
+                    @else
+                        <div
+                            style="
+                            width: 140px;
+                            height: 140px;
+                            background: #f1f3f5;
+                            border: 1px solid #dee2e6;
+                            border-radius: 8px;
+                            color: #adb5bd;">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    @endif
 
                     <h2 class="mt-2">{{ $product->name }}</h2>
                     <p>{{ $product->description }}</p>

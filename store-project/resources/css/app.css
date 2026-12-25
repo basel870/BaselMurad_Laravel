@@ -7,3 +7,28 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Keep Filament pagination controls on one horizontal line */
+.fi-pagination {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    direction: ltr !important;
+    min-height: 55px;
+}
+
+.fi-pagination-previous-btn {
+    margin-right: auto;
+    flex-shrink: 0;
+}
+
+.fi-pagination-next-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.fi-pagination-records-per-page-select-ctn {
+    flex-shrink: 0;
+}
